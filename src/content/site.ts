@@ -1,11 +1,16 @@
 export const site = {
   name: "Ubari Espaço de Psicologia",
   legalName: "Ubari Espaço de Psicologia",
-  tagline: "Cada dia é uma pequena vida",
+  tagline: "CADA DIA É UMA PEQUENA VIDA",
   description:
     "Espaço de Psicologia no Taquaral, Campinas. Atendimento particular presencial e online para o Brasil e brasileiros no exterior.",
-  puv: "Na Ubari, acreditamos que cuidar da saúde mental começa pelo acolhimento. Por isso, oferecemos um ambiente verdadeiramente humano, onde cada paciente constrói um vínculo terapêutico duradouro e recebe um cuidado individualizado.",
-  manifesto: "Entre. Respire. Fique à vontade.",
+  manifesto: "SAÚDE, BEM-ESTAR E QUALIDADE DE VIDA",
+  puv: [
+    "Cuidar da sua saúde emocional não é apenas um passo necessário; é o investimento mais transformador que você pode fazer por si mesmo.",
+    "Ubari é o Espaço dedicado ao seu bem-estar, onde cada sessão é um avanço real rumo à clareza e à leveza que você merece.",
+    "Não espere o peso do dia a dia diminuir a sua energia: dê o primeiro passo agora e descubra como uma equipe especializada pode acelerar sua jornada para uma vida mais equilibrada e vibrante.",
+    "Agende sua consulta hoje e comece a escrever um novo capítulo da sua história.",
+  ],
   locationLine:
     "Psicologia presencial na Lagoa do Taquaral | Online no Brasil e Exterior",
   address: {

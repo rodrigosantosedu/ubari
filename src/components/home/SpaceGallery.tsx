@@ -7,7 +7,7 @@ export function SpaceGallery() {
     <section className="mt-[60px] bg-white min-[480px]:mt-0">
       <div className="mx-[5%] min-[1920px]:mx-[10%]">
         <h2 className="font-serif text-[36px] font-normal leading-[1.25] tracking-[-0.02em] min-[480px]:text-[39px] min-[480px]:leading-[49px]">
-          Estrutura interna e externa
+          NOSSA UBARI
         </h2>
       </div>
       <div className="mt-8">

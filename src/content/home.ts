@@ -71,6 +71,19 @@ export const painMoments = [
   },
 ] as const;
 
+export const team = {
+  title: "Nossa Equipe",
+  body: [
+    "Cuidar da mente, do corpo e do aprendizado exige mais do que técnica; exige escuta atenta, respeito e uma entrega genuína. Na Ubari, reunimos um time de excelência — psicólogos, nutricionista e psicopedagogo — unidos por um único propósito: transformar vidas com segurança, ética e profunda sensibilidade.",
+    "Nossos profissionais combinam anos de experiência de mercado com uma abordagem acolhedora, onde cada atendimento é conduzido com a máxima responsabilidade técnica e uma gentileza que aquece desde o primeiro instante.",
+    "Sabemos que cada história é única, e é por isso que aqui você encontra um espaço livre de julgamentos, estruturado para oferecer o suporte completo que você e sua família merecem para se desenvolver.",
+  ],
+  image: "/images/equipe/psicologa.jpg",
+  alt: "Profissional da equipe Ubari",
+  href: "/agendar",
+  cta: "Agendar consulta",
+} as const;
+
 export const services = [
   {
     slug: "adultos",
@@ -119,65 +132,38 @@ export const services = [
   },
 ] as const;
 
-export const howItWorks = [
-  {
-    step: 1,
-    title: "Você preenche um breve formulário",
-    description: "Contamos com algumas perguntas para entender o que você busca.",
-  },
-  {
-    step: 2,
-    title: "Nossa equipe entra em contato",
-    description: "Conversamos com cuidado para compreender o momento em que você está.",
-  },
-  {
-    step: 3,
-    title: "Indicamos o profissional mais adequado",
-    description: "Combinamos perfil, abordagem e disponibilidade para o seu caso.",
-  },
-  {
-    step: 4,
-    title: "Primeira sessão e acompanhamento contínuo",
-    description: "Você inicia com o mesmo terapeuta — sem filas, sem rotatividade.",
-  },
-] as const;
-
 export const differentials = [
   {
-    title: "Casarão acolhedor no Taquaral",
-    description: "Um refúgio urbano perto da Lagoa, com carinha de casa — não de clínica hospitalar.",
-    image: "/images/placeholders/diff-casarao.svg",
-    alt: "Fachada do casarão da Ubari no Taquaral",
+    title: "Psicologia",
+    summary: "TDAH, TEA, ansiedade, depressão, traumas e relações.",
+    description:
+      "TDAH, TEA, ansiedade, depressão, pânico, traumas, problemas de relacionamento, relacionamentos abusivos, ciúmes, gaslighting, criação de filhos (maternidade e paternidade), medos e fobias, raivas e agressão, violência (física, sexual e psicológica), culpa, problemas no trabalho, burnout, transtorno alimentar e dores crônicas.",
+    image: "/images/espaco/fachada.png",
+    alt: "Atendimento de psicologia na Ubari",
   },
   {
-    title: "Estacionamento fácil",
-    description: "Chegue com tranquilidade. Pensamos no conforto de quem acompanha e de quem vem sozinho.",
-    image: "/images/placeholders/diff-estacionamento.svg",
-    alt: "Área de estacionamento próxima ao espaço",
+    title: "Nutrição",
+    summary: "Emagrecimento, comportamento alimentar e acompanhamento clínico.",
+    description:
+      "Emagrecimento e dietas, transtorno alimentar, comportamento alimentar, nutrição, orientação e nutrição em atividades físicas e esportivas, acompanhamento pré e pós bariátrica, diabetes, hipertensão, dislipidemia e alteração no colesterol, nutrição vegetariana e vegana.",
+    image: "/images/espaco/recepcao.jpg",
+    alt: "Atendimento de nutrição na Ubari",
   },
   {
-    title: "Pontualidade e privacidade",
-    description: "Sem sala de espera cheia. Seu horário é seu — com discrição e respeito.",
-    image: "/images/placeholders/diff-privacidade.svg",
-    alt: "Recepção discreta e organizada",
+    title: "Psicopedagogia",
+    summary: "Aprendizagem, atenção e apoio escolar à família.",
+    description:
+      "Dificuldades e transtornos de aprendizagem (dislexia, discalculia, disgrafia), TDAH e TEA no contexto escolar, problemas de atenção e concentração, ansiedade escolar, recusa escolar, problemas de memória, falhas no método ou organização de estudos, orientação parental sobre rotina e dever de casa, atrasos no desenvolvimento infantil, apoio à alfabetização, inclusão escolar e orientação pedagógica para escolas e famílias.",
+    image: "/images/espaco/sacada.png",
+    alt: "Atendimento de psicopedagogia na Ubari",
   },
   {
-    title: "Sala infantil lúdica e segura",
-    description: "Espaço pensado para a criança se sentir à vontade e protagonista do processo.",
-    image: "/images/placeholders/diff-infantil.svg",
-    alt: "Sala infantil da Ubari",
-  },
-  {
-    title: "Mesmo profissional do início ao fim",
-    description: "Vínculo contínuo. Sem troca de terapeutas no meio do caminho.",
-    image: "/images/placeholders/diff-continuo.svg",
-    alt: "Sala de atendimento contínua e acolhedora",
-  },
-  {
-    title: "Recibo para reembolso",
-    description: "Atendimento particular com recibo para solicitação de reembolso junto ao seu plano.",
-    image: "/images/placeholders/diff-recibo.svg",
-    alt: "Detalhe do espaço Ubari",
+    title: "Avaliação psicológica — Neuropsicologia",
+    summary: "Diagnóstico, avaliação cognitiva e laudos especializados.",
+    description:
+      "Investigação e diagnóstico de TDAH e TEA, diagnóstico diferencial, avaliação de declínio cognitivo e demências (como Alzheimer), dificuldades de aprendizagem, avaliação cognitiva global (memória, atenção, funções executivas e linguagem), transtornos de humor e ansiedade, transtornos de personalidade, avaliação para cirurgia bariátrica, concursos públicos, orientação vocacional e profissional e emissão de laudos técnicos especializados.",
+    image: "/images/equipe/psicologa.jpg",
+    alt: "Avaliação psicológica e neuropsicologia na Ubari",
   },
 ] as const;
 
@@ -188,11 +174,4 @@ export const spacePhotos = [
   { title: "Casarão", image: "/images/espaco/fachada.png", alt: "Detalhe da fachada Ubari com a placa da marca" },
   { title: "Ambiente interno", image: "/images/espaco/recepcao.jpg", alt: "Ambiente interno da recepção" },
   { title: "Área externa", image: "/images/espaco/sacada.png", alt: "Vista da sacada do casarão" },
-] as const;
-
-export const credentials = [
-  { label: "Profissionais registrados no CRP-06", value: "CRP-06" },
-  { label: "Responsável técnico identificado", value: "RT" },
-  { label: "Anos de atuação", value: "[ANOS]+" },
-  { label: "Avaliações no Google", value: "Google" },
 ] as const;

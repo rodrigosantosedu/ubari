@@ -4,7 +4,7 @@ import Link from "next/link";
 type FullBleedProps = {
   eyebrow: string;
   title: string;
-  body: string;
+  body: string | readonly string[];
   image: string;
   alt: string;
   primaryHref: string;
@@ -24,6 +24,8 @@ export function FullBleed({
   secondaryHref,
   secondaryLabel,
 }: FullBleedProps) {
+  const paragraphs = typeof body === "string" ? [body] : body;
+
   return (
     <section className="relative flex min-h-[70vh] items-center justify-center overflow-hidden text-center text-white">
       <Image src={image} alt={alt} fill sizes="100vw" className="object-cover" />
@@ -36,7 +38,11 @@ export function FullBleed({
         <h2 className="mt-4 font-serif text-[42px] font-normal leading-[1.1] tracking-[-0.01em] text-white min-[480px]:text-[61px] min-[480px]:leading-[71px]">
           {title}
         </h2>
-        <p className="mt-6 max-w-xl font-sans text-base leading-[26px] text-white">{body}</p>
+        <div className="mt-6 max-w-xl space-y-2 font-sans text-base leading-[26px] text-white">
+          {paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
         <div className="mt-[25px] flex flex-col items-center gap-[18px] min-[480px]:flex-row min-[480px]:gap-[25px]">
           <Link href={primaryHref} className="btn-outline-light">
             {primaryLabel}

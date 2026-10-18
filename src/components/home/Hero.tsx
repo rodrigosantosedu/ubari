@@ -8,20 +8,14 @@ const slides = [
   {
     image: "/images/hero-poster.jpg",
     alt: "Fachada do casarão da Ubari no Taquaral, Campinas",
-    kicker: "Um espaço de psicologia, em Campinas",
-    title: "Cuidar da saúde mental começa pelo acolhimento.",
+    title: "Espaço de Parada e Acolhimento",
+    body: "UBARI é o Melhor Espaço de Psicologia e Saúde de Campinas. Dedicado ao Equilíbrio Emocional, Reencontro de Si e Construção de uma Vida Mais Saudável.",
   },
   {
     image: "/images/espaco/recepcao.jpg",
     alt: "Recepção da Ubari",
-    kicker: "Presencial na Lagoa do Taquaral",
-    title: "Um vínculo terapêutico que permanece do início ao fim.",
-  },
-  {
-    image: "/images/espaco/sacada.png",
-    alt: "Sacada e jardim da Ubari",
-    kicker: "Online no Brasil e no exterior",
-    title: "O mesmo cuidado, em português, onde você estiver.",
+    title: "Acolhimento, Autoconhecimento e Equilíbrio",
+    body: "UBARI, onde cada detalhe e cada interação é pensada em VOCÊ! Seu Desenvolvimento, Regulação e Transformação recebem de nossa Equipe todo o cuidado que você merece.",
   },
 ];
 
@@ -55,17 +49,14 @@ export function Hero() {
         aria-hidden
       />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[800px] flex-col items-center px-6 pb-16 min-[480px]:pb-0">
-        <p className="font-sans text-[10px] font-medium uppercase tracking-[3px]">
-          Espaço de psicologia · Taquaral, Campinas
-        </p>
-        <p className="mt-4 font-serif text-[42px] font-normal leading-[1.1] tracking-[-0.01em] min-[480px]:text-[61px] min-[480px]:leading-[71px]">
-          {slides[index].kicker}
-        </p>
-        <h1 className="mt-2 font-serif text-[42px] font-normal leading-[1.1] tracking-[-0.01em] text-white min-[480px]:text-[61px] min-[480px]:leading-[71px]">
+      <div className="relative z-10 mx-auto flex w-full max-w-[920px] flex-col items-start px-6 pb-16 text-left min-[480px]:pb-0">
+        <h1 className="font-serif text-[42px] font-bold leading-[1.1] tracking-[-0.01em] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.65)] min-[480px]:text-[61px] min-[480px]:leading-[71px]">
           {slides[index].title}
         </h1>
-        <div className="mt-[25px] flex flex-col items-center gap-[18px] min-[480px]:flex-row min-[480px]:gap-[25px]">
+        <p className="mt-4 max-w-[720px] font-sans text-base font-normal leading-relaxed text-white/90 [text-shadow:0_2px_12px_rgba(0,0,0,0.55)] min-[480px]:text-lg">
+          {slides[index].body}
+        </p>
+        <div className="mt-[25px] flex flex-col items-start gap-[18px] min-[480px]:flex-row min-[480px]:gap-[25px]">
           <Link href="/#contato" className="btn-outline-light">
             Fale conosco
           </Link>

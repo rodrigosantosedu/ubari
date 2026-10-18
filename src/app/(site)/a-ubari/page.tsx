@@ -26,9 +26,11 @@ export default function AUbariPage() {
             <h1 className="max-w-3xl font-display text-display-md text-ubari-cream md:text-display-lg">
               {site.manifesto}
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-ubari-cream/80 md:text-lg">
-              {site.puv}
-            </p>
+            <div className="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-ubari-cream/80 md:text-lg">
+              {site.puv.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
           </FadeIn>
         </div>
       </section>

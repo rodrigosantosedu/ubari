@@ -21,9 +21,11 @@ export function Manifesto() {
           <h2 className="mx-auto max-w-3xl font-serif text-display-lg text-ubari-ink text-balance">
             {site.manifesto}
           </h2>
-          <p className="mx-auto mt-8 max-w-2xl font-sans text-sm font-light leading-[1.8] text-ubari-mute md:text-base">
-            {site.puv}
-          </p>
+          <div className="mx-auto mt-8 max-w-2xl space-y-4 font-sans text-sm font-light leading-[1.8] text-ubari-mute md:text-base">
+            {site.puv.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
         </FadeIn>
 
         <div className="mx-auto mt-20 grid max-w-4xl gap-12 md:grid-cols-3 md:gap-8">

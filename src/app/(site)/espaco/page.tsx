@@ -23,7 +23,7 @@ export default function EspacoPage() {
             Um refúgio urbano no Taquaral
           </h1>
           <p className="mt-5 max-w-xl text-ubari-cream/80">
-            Entre. Respire. Fique à vontade. Fotos reais do casarão em breve —
+            Saúde, bem-estar e qualidade de vida. Fotos reais do casarão em breve —
             proporções e legendas já preparadas.
           </p>
         </div>

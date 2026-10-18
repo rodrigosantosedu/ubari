@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 type SplitBandProps = {
   id?: string;
   title: string;
-  body: string;
+  body: string | readonly string[];
   image: string;
   alt: string;
   imageSide?: "left" | "right";
@@ -26,6 +26,7 @@ export function SplitBand({
   compact = false,
 }: SplitBandProps) {
   const imageLeft = imageSide === "left";
+  const paragraphs = typeof body === "string" ? [body] : body;
 
   return (
     <section
@@ -60,7 +61,11 @@ export function SplitBand({
             <h2 className="font-serif text-[36px] font-normal leading-[1.25] tracking-[-0.02em] text-black min-[480px]:text-[39px] min-[480px]:leading-[49px]">
               {title}
             </h2>
-            <p className="mt-4 font-sans text-base leading-[26px] text-black">{body}</p>
+            <div className="mt-4 space-y-4 font-sans text-base leading-[26px] text-black">
+              {paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
             {href && cta && (
               <Link href={href} className="btn-outline-dark mt-[30px]">
                 {cta}

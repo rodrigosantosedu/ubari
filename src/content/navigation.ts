@@ -44,7 +44,6 @@ export const secondaryNav = [
   { label: "Terapia para Adultos", href: "/atendimentos/adultos" },
   { label: "Infantil & Família", href: "/atendimentos/infantil-e-familia" },
   { label: "Online (Brasil e Exterior)", href: "/atendimentos/online" },
-  { label: "Como funciona", href: "/#personalizacao" },
   { label: "Nossa história", href: "/a-ubari" },
   { label: "Contato", href: "/#contato" },
   { label: "Trabalhe conosco", href: "/contato#trabalhe-conosco" },
