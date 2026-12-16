@@ -42,6 +42,7 @@ export default function AUbariPage() {
               src="/images/ubari/a-ubari-fundadora.jpg"
               alt="Fundadoras da Ubari"
               fill
+              quality={50}
               className="object-cover"
               sizes="40vw"
             />

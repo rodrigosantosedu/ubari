@@ -73,7 +73,7 @@ export function SplitBand({
             )}
           </div>
           <div className="relative h-[280px] w-full overflow-hidden min-[992px]:h-[540px] min-[992px]:w-1/2 min-[992px]:min-w-0">
-            <Image src={image} alt={alt} fill sizes="(max-width: 991px) 100vw, 50vw" className="object-cover" />
+            <Image src={image} alt={alt} fill quality={50} sizes="(max-width: 991px) 100vw, 50vw" className="object-cover" />
           </div>
         </div>
       </div>

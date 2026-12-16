@@ -5,7 +5,7 @@ import sharp from "sharp";
 const root = path.resolve(import.meta.dirname, "..");
 const sourceDir = path.join(root, "Ubari fotos");
 const outDir = path.join(root, "public/images/ubari");
-const maxBytes = 500 * 1024;
+const maxBytes = 120 * 1024;
 
 /** Nome original (NFC) → arquivo em public/images/ubari/ */
 const jobs = [
@@ -43,25 +43,30 @@ async function indexSources() {
 }
 
 async function compress(input) {
-  let width = 2000;
-  let quality = 80;
+  let edge = 1400;
+  let quality = 58;
 
   for (;;) {
     const buffer = await sharp(input)
       .rotate()
-      .resize({ width, withoutEnlargement: true })
-      .jpeg({ quality, mozjpeg: true })
+      .resize({
+        width: edge,
+        height: edge,
+        fit: "inside",
+        withoutEnlargement: true,
+      })
+      .jpeg({ quality, mozjpeg: true, chromaSubsampling: "4:2:0" })
       .toBuffer();
 
-    if (buffer.length <= maxBytes || (quality <= 55 && width <= 1200)) {
+    if (buffer.length <= maxBytes || (quality <= 45 && edge <= 960)) {
       return buffer;
     }
 
-    if (quality > 60) {
-      quality -= 5;
+    if (quality > 48) {
+      quality -= 4;
     } else {
-      width -= 200;
-      quality = 70;
+      edge -= 160;
+      quality = 52;
     }
   }
 }

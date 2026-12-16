@@ -45,6 +45,7 @@ export default function EspacoPage() {
                       src={photo.image}
                       alt={photo.alt}
                       fill
+                      quality={50}
                       sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-cover"
                     />

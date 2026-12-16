@@ -16,6 +16,7 @@ export function SpecialtyHero({ title, body, image, alt }: SpecialtyHeroProps) {
         alt={alt}
         fill
         priority
+        quality={50}
         sizes="100vw"
         className="object-cover"
       />

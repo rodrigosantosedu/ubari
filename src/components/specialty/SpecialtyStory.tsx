@@ -18,7 +18,7 @@ export function SpecialtyStory({
 }: SpecialtyStoryProps) {
   return (
     <section className="relative flex min-h-[70vh] items-center justify-center overflow-hidden text-center text-white">
-      <Image src={image} alt={alt} fill sizes="100vw" className="object-cover" />
+      <Image src={image} alt={alt} fill quality={50} sizes="100vw" className="object-cover" />
       <div
         className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0)_13%,rgba(0,0,0,0.11)_79%),linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.35))]"
         aria-hidden

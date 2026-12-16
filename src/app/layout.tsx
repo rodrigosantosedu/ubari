@@ -38,8 +38,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/ubari/hero-fachada.jpg",
-        width: 2000,
-        height: 2656,
+        width: 1054,
+        height: 1400,
         alt: "Fachada do casarão da Ubari no Taquaral, Campinas",
       },
     ],

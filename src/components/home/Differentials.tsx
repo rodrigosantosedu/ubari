@@ -25,6 +25,7 @@ export function Differentials() {
                   src={item.image}
                   alt={item.alt}
                   fill
+                  quality={50}
                   sizes="300px"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />

@@ -23,6 +23,7 @@ export function SpaceGallery() {
                     src={photo.image}
                     alt={photo.alt}
                     fill
+                    quality={50}
                     sizes="(max-width: 479px) 90vw, 32rem"
                     className="object-cover"
                   />
