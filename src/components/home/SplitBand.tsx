@@ -47,7 +47,7 @@ export function SplitBand({
         <div
           className={cn(
             "mt-10 flex flex-col items-start gap-[50px] min-[992px]:flex-row min-[992px]:justify-between",
-            imageLeft && "min-[992px]:flex-row-reverse"
+            imageLeft && "flex-col-reverse min-[992px]:flex-row-reverse"
           )}
         >
           <div className="w-full min-[992px]:w-[37%]">

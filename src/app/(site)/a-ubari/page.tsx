@@ -39,7 +39,7 @@ export default function AUbariPage() {
         <div className="container-ubari grid items-center gap-12 lg:grid-cols-12">
           <FadeIn className="relative aspect-[4/5] overflow-hidden rounded-sm lg:col-span-5">
             <Image
-              src="/images/placeholders/historia-fundadoras.svg"
+              src="/images/ubari/a-ubari-fundadora.jpg"
               alt="Fundadoras da Ubari"
               fill
               className="object-cover"

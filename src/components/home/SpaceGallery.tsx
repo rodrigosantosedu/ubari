@@ -4,7 +4,7 @@ import { Carousel, CarouselSlide } from "@/components/ui/Carousel";
 
 export function SpaceGallery() {
   return (
-    <section className="mt-[60px] bg-white min-[480px]:mt-0">
+    <section className="bg-white pb-16 pt-8 min-[480px]:pb-[66px] min-[480px]:pt-10">
       <div className="mx-[5%] min-[1920px]:mx-[10%]">
         <h2 className="font-serif text-[36px] font-normal leading-[1.25] tracking-[-0.02em] min-[480px]:text-[39px] min-[480px]:leading-[49px]">
           NOSSA UBARI

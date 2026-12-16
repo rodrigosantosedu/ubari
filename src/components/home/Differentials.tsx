@@ -1,38 +1,15 @@
-"use client";
-
 import Image from "next/image";
-import { useEffect, useId, useState } from "react";
+import Link from "next/link";
 import { differentials } from "@/content/home";
 import { Carousel, CarouselSlide } from "@/components/ui/Carousel";
 
-type Differential = (typeof differentials)[number];
-
 export function Differentials() {
-  const [selected, setSelected] = useState<Differential | null>(null);
-  const titleId = useId();
-
-  useEffect(() => {
-    if (!selected) return;
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelected(null);
-    };
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [selected]);
-
   return (
-    <section className="bg-white py-16 min-[480px]:py-[66px]">
+    <section className="bg-white pb-8 pt-16 min-[480px]:pb-10 min-[480px]:pt-[66px]">
       <div className="mx-[5%] min-[1920px]:mx-[10%]">
-        <h2 className="font-serif text-[36px] font-normal leading-[1.25] tracking-[-0.02em] min-[480px]:text-[39px] min-[480px]:leading-[49px]">
-          UBARI SEU ESPAÇO
+        <p className="eyebrow">Serviços</p>
+        <h2 className="mt-4 font-serif text-[36px] font-normal leading-[1.25] tracking-[-0.02em] min-[480px]:text-[39px] min-[480px]:leading-[49px]">
+          Detalhes de nossos serviços e estrutura
         </h2>
       </div>
 
@@ -40,9 +17,8 @@ export function Differentials() {
         <Carousel showDots={false} showArrows dragFree trackClassName="pl-[5%] min-[1920px]:pl-[10%]">
           {differentials.map((item) => (
             <CarouselSlide key={item.title} className="w-[280px] min-[480px]:w-[300px]">
-              <button
-                type="button"
-                onClick={() => setSelected(item)}
+              <Link
+                href={item.href}
                 className="group relative block aspect-[3/4] w-full overflow-hidden rounded-[28px] text-left"
               >
                 <Image
@@ -69,46 +45,11 @@ export function Differentials() {
                     </p>
                   </div>
                 </div>
-              </button>
+              </Link>
             </CarouselSlide>
           ))}
         </Carousel>
       </div>
-
-      {selected ? (
-        <div
-          className="fixed inset-0 z-[80] flex items-end justify-center bg-black/55 p-4 sm:items-center"
-          onClick={() => setSelected(null)}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={titleId}
-            className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-[28px] bg-ubari-cream p-6 shadow-xl sm:p-8"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-4">
-              <h3
-                id={titleId}
-                className="font-serif text-[25px] font-normal leading-[35px] text-ubari-ink"
-              >
-                {selected.title}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                className="shrink-0 font-sans text-sm text-ubari-mute transition-colors hover:text-ubari-ink"
-                aria-label="Fechar"
-              >
-                Fechar
-              </button>
-            </div>
-            <p className="mt-4 font-sans text-base leading-[26px] text-ubari-ink">
-              {selected.description}
-            </p>
-          </div>
-        </div>
-      ) : null}
     </section>
   );
 }

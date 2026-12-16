@@ -6,13 +6,13 @@ import Image from "next/image";
 
 const slides = [
   {
-    image: "/images/hero-poster.jpg",
+    image: "/images/ubari/hero-fachada.jpg",
     alt: "Fachada do casarão da Ubari no Taquaral, Campinas",
     title: "Espaço de Parada e Acolhimento",
     body: "UBARI é o Melhor Espaço de Psicologia e Saúde de Campinas. Dedicado ao Equilíbrio Emocional, Reencontro de Si e Construção de uma Vida Mais Saudável.",
   },
   {
-    image: "/images/espaco/recepcao.jpg",
+    image: "/images/ubari/hero-recepcao.jpg",
     alt: "Recepção da Ubari",
     title: "Acolhimento, Autoconhecimento e Equilíbrio",
     body: "UBARI, onde cada detalhe e cada interação é pensada em VOCÊ! Seu Desenvolvimento, Regulação e Transformação recebem de nossa Equipe todo o cuidado que você merece.",

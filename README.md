@@ -62,7 +62,3 @@ docker build -t ubari \
   .
 docker run --rm -p 3000:3000 ubari
 ```
-
-## Landing pages
-
-`/lp/ansiedade-e-burnout` — sem menu de saída. Layout em `src/app/lp/`.

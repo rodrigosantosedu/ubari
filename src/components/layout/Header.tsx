@@ -11,9 +11,14 @@ import { cn } from "@/lib/cn";
 export function Header() {
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const isSpecialtyHero =
+    pathname === "/psicologia" ||
+    pathname === "/nutricao" ||
+    pathname === "/psicopedagogia" ||
+    pathname === "/avaliacao-psicologica";
+  const hasTransparentHero = isHome || isSpecialtyHero;
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [openGroup, setOpenGroup] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
@@ -31,10 +36,9 @@ export function Header() {
 
   useEffect(() => {
     setMenuOpen(false);
-    setOpenGroup(null);
   }, [pathname]);
 
-  const solid = !isHome || scrolled;
+  const solid = !hasTransparentHero || scrolled;
 
   return (
     <>
@@ -66,53 +70,23 @@ export function Header() {
         </Link>
 
         <nav
-          className="hidden items-center gap-5 min-[992px]:flex"
+          className="hidden items-center gap-4 min-[1100px]:gap-5 min-[992px]:flex"
           aria-label="Principal"
         >
-          {desktopNav.map((item) =>
-            "children" in item ? (
-              <div key={item.label} className="group relative">
-                <Link
-                  href={item.href}
-                  className="inline-flex items-center gap-1 font-sans text-sm uppercase tracking-normal"
-                >
-                  {item.label}
-                  <Caret />
-                </Link>
-                <div className="invisible absolute left-1/2 top-full z-20 w-[420px] -translate-x-1/2 pt-4 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                  <div className="bg-white p-3 text-black shadow-[0_12px_40px_rgba(0,0,0,0.12)]">
-                    {item.children.map((child) => (
-                      <Link
-                        key={child.href}
-                        href={child.href}
-                        className="block rounded-3xl px-3 py-3 hover:bg-[#faf9f4]"
-                      >
-                        <span className="block font-sans text-sm font-medium text-black">
-                          {child.label}
-                        </span>
-                        <span className="mt-1 block font-sans text-xs leading-4 text-[#636768]">
-                          {child.description}
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ) : (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="font-sans text-sm uppercase"
-              >
-                {item.label}
-              </Link>
-            )
-          )}
+          {desktopNav.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="font-sans text-sm uppercase"
+            >
+              {item.label}
+            </Link>
+          ))}
           <Link
             href="/#contato"
             className="font-sans text-sm font-medium uppercase tracking-[1px]"
           >
-            Fale conosco
+            Fale Conosco
           </Link>
         </nav>
 
@@ -161,48 +135,23 @@ export function Header() {
               >
                 Home
               </Link>
-              {desktopNav.map((item) =>
-                "children" in item ? (
-                  <div key={item.label} className="max-[479px]:text-center">
-                    <button
-                      type="button"
-                      className="font-serif text-[28px] leading-[1.25] min-[480px]:text-4xl"
-                      aria-expanded={openGroup === item.label}
-                      onClick={() =>
-                        setOpenGroup((current) =>
-                          current === item.label ? null : item.label
-                        )
-                      }
-                    >
-                      {item.label}
-                    </button>
-                    {openGroup === item.label && (
-                      <ul className="mt-3 space-y-2">
-                        {item.children.map((child) => (
-                          <li key={child.href}>
-                            <Link
-                              href={child.href}
-                              onClick={() => setMenuOpen(false)}
-                              className="font-sans text-base text-[#636768]"
-                            >
-                              {child.label}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                ) : (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMenuOpen(false)}
-                    className="font-serif text-[28px] leading-[1.25] max-[479px]:text-center min-[480px]:text-4xl"
-                  >
-                    {item.label}
-                  </Link>
-                )
-              )}
+              {desktopNav.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="font-serif text-[28px] leading-[1.25] max-[479px]:text-center min-[480px]:text-4xl"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <Link
+                href="/#contato"
+                onClick={() => setMenuOpen(false)}
+                className="font-serif text-[28px] leading-[1.25] max-[479px]:text-center min-[480px]:text-4xl"
+              >
+                Fale Conosco
+              </Link>
             </nav>
           </div>
 
@@ -218,13 +167,5 @@ export function Header() {
         </div>
       </div>
     </>
-  );
-}
-
-function Caret() {
-  return (
-    <svg viewBox="0 0 12 8" className="h-2 w-2" aria-hidden>
-      <path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" strokeWidth="1" />
-    </svg>
   );
 }

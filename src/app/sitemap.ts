@@ -7,6 +7,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
     "/a-ubari",
+    "/psicologia",
+    "/nutricao",
+    "/psicopedagogia",
+    "/avaliacao-psicologica",
     "/atendimentos/adultos",
     "/atendimentos/infantil-e-familia",
     "/atendimentos/online",

@@ -35,7 +35,14 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: site.name,
     description: site.description,
-    images: [{ url: "/brand/logo.svg", width: 280, height: 80, alt: site.name }],
+    images: [
+      {
+        url: "/images/ubari/hero-fachada.jpg",
+        width: 2000,
+        height: 2656,
+        alt: "Fachada do casarão da Ubari no Taquaral, Campinas",
+      },
+    ],
   },
   robots: { index: true, follow: true },
   alternates: { canonical: site.siteUrl },
