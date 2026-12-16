@@ -4,7 +4,7 @@ export const desktopNav = [
     href: "/atendimentos/adultos",
     children: [
       {
-        label: "Terapia para adultos",
+        label: "Terapia para Adultos",
         description: "Escuta ética, pontualidade e um espaço para desacelerar.",
         href: "/atendimentos/adultos",
       },
@@ -60,7 +60,7 @@ export const footerNav = {
     { label: "Política de Privacidade", href: "/politica-de-privacidade" },
   ],
   atendimentos: [
-    { label: "Adultos", href: "/atendimentos/adultos" },
+    { label: "Terapia para Adultos", href: "/atendimentos/adultos" },
     { label: "Infantil e família", href: "/atendimentos/infantil-e-familia" },
     { label: "Online", href: "/atendimentos/online" },
     { label: "Agendar sessão", href: "/agendar" },
