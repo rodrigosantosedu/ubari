@@ -167,7 +167,7 @@ export const specialties: readonly SpecialtyContent[] = [
       title:
         "Seu espaço acolhedor para nutrir o corpo, respeitar sua rotina e construir hábitos saudáveis com leveza e sem culpa.",
       body: "Na UBARI, acolhemos você em atendimento nutricional personalizado (presencial e online). Se você busca reeducação alimentar, melhora da disposição ou quer construir uma rotina mais saudável sem restrições extremas e sem culpa, nosso consultório está pronto para te acompanhar.",
-      image: "/images/espaco/sacada.png",
+      image: "/images/espaco/sacada.jpg",
       alt: "Sacada e área externa da UBARI",
     },
     serviceCards: {

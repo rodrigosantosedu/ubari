@@ -53,6 +53,7 @@ O app usa `output: "standalone"` e o `Dockerfile` na raiz.
    - `LEAD_EMAIL_TO`
    - `META_CAPI_ENABLED`
 5. Domínio / SSL pelo EasyPanel; health check em `/`.
+6. **Volume** em `/app/.next/cache`, para o cache das imagens otimizadas sobreviver a restart. Sem esse volume, a primeira visita depois do deploy reencoda as fotos de novo.
 
 Build local de teste:
 

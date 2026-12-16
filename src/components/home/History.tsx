@@ -11,7 +11,7 @@ export function History() {
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
             <div className="relative aspect-[3/4] overflow-hidden lg:aspect-[4/5]">
               <Image
-                src="/images/espaco/fachada.png"
+                src="/images/espaco/fachada.jpg"
                 alt="Fachada do casarão da Ubari no Taquaral"
                 fill
                 className="object-cover"

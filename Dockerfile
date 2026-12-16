@@ -37,6 +37,7 @@ COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
+# Cache do otimizador em /app/.next/cache — monte um volume nesse caminho no EasyPanel.
 USER nextjs
 EXPOSE 3000
 
