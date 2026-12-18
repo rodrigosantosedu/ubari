@@ -33,8 +33,8 @@ export function SectionHeading({
       )}
       <h2
         className={cn(
-          "font-serif text-display-sm md:text-display-md text-balance",
-          light ? "text-white" : "text-ubari-ink"
+          "text-h2 text-balance",
+          light ? "text-white" : "text-ink"
         )}
       >
         {title}
@@ -42,8 +42,8 @@ export function SectionHeading({
       {description && (
         <p
           className={cn(
-            "mt-5 font-sans text-sm font-light leading-[1.8] md:text-base",
-            light ? "text-white/75" : "text-ubari-mute"
+            "text-body mt-5",
+            light ? "text-white/80" : "text-ink-soft"
           )}
         >
           {description}

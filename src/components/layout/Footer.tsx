@@ -46,155 +46,175 @@ const socialLinks = [
   },
 ] as const;
 
+const iconCls = "h-6 w-6 shrink-0";
+
+function PhoneIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className={iconCls} fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
+      <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" strokeLinejoin="round" />
+    </svg>
+  );
+}
+function WhatsIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className={iconCls} fill="currentColor" aria-hidden>
+      <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.8a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.89 9.88zM12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.33 11.89-11.89A11.82 11.82 0 0 0 20.45 3.5 11.8 11.8 0 0 0 12.05 0z" />
+    </svg>
+  );
+}
+function MailIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className={iconCls} fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
+      <rect x="3" y="5" width="18" height="14" rx="1.5" />
+      <path d="m3.5 6.5 8.5 7 8.5-7" strokeLinejoin="round" />
+    </svg>
+  );
+}
+function ChatIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-8 w-8 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
+      <path d="M4 5h16v11H9l-5 4V5z" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ContactRow({
+  icon,
+  value,
+  cta,
+  href,
+  external,
+}: {
+  icon: React.ReactNode;
+  value: string;
+  cta: string;
+  href: string;
+  external?: boolean;
+}) {
+  return (
+    <div className="border-b border-line py-6 first:pt-0 last:border-b-0">
+      <p className="flex items-center gap-3 font-sans text-[15px] font-medium text-ink">
+        {icon}
+        <span className="break-all">{value}</span>
+      </p>
+      <a
+        href={href}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        className="btn-outline-dark mt-4 w-full !text-xs"
+      >
+        {cta}
+      </a>
+    </div>
+  );
+}
+
 export function Footer() {
   return (
-    <footer id="contato" className="bg-white text-ubari-ink">
-      <div className="mx-[5%] py-16 min-[480px]:py-20 min-[1920px]:mx-[10%]">
-        <h2 className="font-serif text-[36px] font-normal leading-[1.25] tracking-[-0.02em] min-[480px]:text-[39px] min-[480px]:leading-[49px]">
-          Fale conosco
-        </h2>
-        <p className="mt-4 max-w-xl font-sans text-base leading-[26px] text-ubari-mute">
-          Entre em contato conosco em qualquer um dos meios:
-        </p>
+    <footer>
+      <section id="contato" className="scroll-mt-24 bg-paper px-4 py-12 md:px-10 md:py-20">
+        <div className="mx-auto grid max-w-[1200px] gap-12 rounded-2xl bg-cream p-6 md:p-12 lg:grid-cols-2 lg:gap-16 lg:p-16">
+          <div className="bg-white p-6 md:p-10">
+            <div className="flex items-start gap-4">
+              <ChatIcon />
+              <h2 className="text-h2 text-ink">Envie sua mensagem</h2>
+            </div>
+            <ContactMessageForm />
+          </div>
 
-        <div className="mt-10 grid gap-8 min-[768px]:grid-cols-3">
-          <a href={getWhatsAppUrl()} className="block">
-            <span className="block font-sans text-base">{site.contact.phone}</span>
-            <span className="mt-1 block font-sans text-[10px] font-medium uppercase tracking-[3px]">
-              Mande um WhatsApp
-            </span>
-          </a>
-          <a href={site.contact.phoneHref} className="block">
-            <span className="block font-sans text-base">{site.contact.phone}</span>
-            <span className="mt-1 block font-sans text-[10px] font-medium uppercase tracking-[3px]">
-              Ligue para a Ubari
-            </span>
-          </a>
-          <a href={`mailto:${site.contact.email}`} className="block">
-            <span className="block font-sans text-base">{site.contact.email}</span>
-            <span className="mt-1 block font-sans text-[10px] font-medium uppercase tracking-[3px]">
-              Mande e-mail
-            </span>
-          </a>
+          <div className="lg:pt-6">
+            <h2 className="text-h2 text-ink">Precisa de ajuda?</h2>
+            <p className="text-body mt-4 text-ink">
+              Entre em contato conosco em qualquer um dos meios:
+            </p>
+
+            <p className="eyebrow mt-8">Ubari · Taquaral, Campinas</p>
+            <div className="mt-6">
+              <ContactRow
+                icon={<PhoneIcon />}
+                value={site.contact.phone}
+                cta="Ligue para a Ubari"
+                href={site.contact.phoneHref}
+              />
+              <ContactRow
+                icon={<WhatsIcon />}
+                value={site.contact.phone}
+                cta="Mande um WhatsApp"
+                href={getWhatsAppUrl()}
+                external
+              />
+              <ContactRow
+                icon={<MailIcon />}
+                value={site.contact.email}
+                cta="Mande e-mail"
+                href={`mailto:${site.contact.email}`}
+              />
+            </div>
+          </div>
         </div>
+      </section>
 
-        <div className="mt-8 max-w-xl">
-          <ContactMessageForm />
-        </div>
-
-        <div className="mt-[80px] border-t border-ubari-line pt-12 min-[480px]:mt-[100px] min-[992px]:mt-[120px]">
-          <div className="grid gap-10 min-[640px]:grid-cols-2 min-[992px]:grid-cols-5 min-[992px]:gap-8">
-            <div className="min-[992px]:col-span-1">
-              <Link href="/" aria-label="Ubari — página inicial" className="inline-flex items-center gap-3">
-                <Image
-                  src="/brand/logo-circle.png"
-                  alt=""
-                  width={56}
-                  height={56}
-                  className="h-14 w-14 object-contain"
-                />
-                <span className="font-serif text-xl text-ubari-bronze">Ubari</span>
-              </Link>
-              <p className="mt-5 max-w-xs font-sans text-sm leading-6 text-ubari-mute">
-                {site.puv[1]}
+      <div className="bg-white">
+        <div className="container-ubari pb-10 pt-16 md:pt-20">
+          <div className="grid gap-12 md:grid-cols-12">
+            <div className="md:col-span-5">
+              <h2 className="eyebrow">Endereço</h2>
+              <p className="mt-5 font-sans text-[15px] font-medium text-ink">
+                {site.name}
+              </p>
+              <p className="text-small mt-2 leading-6 text-ink-soft">
+                {site.locationLine}
+              </p>
+              <p className="text-small mt-2 leading-6 text-ink-soft">
+                {site.address.full}
+              </p>
+              <div className="my-5 h-px w-full max-w-sm bg-line" />
+              <p className="text-small leading-6 text-ink-soft">
+                {site.hours.weekdays}
+                <br />
+                {site.hours.saturday}
               </p>
             </div>
 
-            <div>
-              <h3 className="font-sans text-sm font-semibold text-ubari-bronze">
-                Redes Sociais
-              </h3>
-              <ul className="mt-4 flex flex-wrap gap-3">
+            <div className="md:col-span-4">
+              <h2 className="eyebrow">Links úteis</h2>
+              <ul className="mt-5 space-y-3 font-sans text-[15px] font-medium text-ink">
+                {[...footerNav.atendimentos, ...footerNav.mapa].map((item) => (
+                  <li key={item.href + item.label}>
+                    <Link href={item.href} className="transition-opacity hover:opacity-60">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="md:col-span-3">
+              <h2 className="eyebrow">Redes sociais</h2>
+              <ul className="mt-5 space-y-3 font-sans text-[15px] font-medium text-ink">
                 {socialLinks.map((item) => (
                   <li key={item.label}>
                     <a
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={item.label}
-                      className="inline-flex text-ubari-ink transition-opacity hover:opacity-60"
+                      className="inline-flex items-center gap-3 transition-opacity hover:opacity-60"
                     >
                       {item.icon}
+                      {item.label}
                     </a>
                   </li>
                 ))}
               </ul>
             </div>
+          </div>
 
-            <div>
-              <h3 className="font-sans text-sm font-semibold text-ubari-bronze">
-                Atendimentos
-              </h3>
-              <ul className="mt-4 space-y-2.5">
-                {footerNav.atendimentos.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="font-sans text-sm text-ubari-mute transition-colors hover:text-ubari-ink"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="font-sans text-sm font-semibold text-ubari-bronze">
-                Links Úteis
-              </h3>
-              <ul className="mt-4 space-y-2.5">
-                {footerNav.mapa.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="font-sans text-sm text-ubari-mute transition-colors hover:text-ubari-ink"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="font-sans text-sm font-semibold text-ubari-bronze">
-                Informações
-              </h3>
-              <div className="mt-4 space-y-3 font-sans text-sm leading-6 text-ubari-mute">
-                <p>
-                  <a
-                    href={`mailto:${site.contact.email}`}
-                    className="transition-colors hover:text-ubari-ink"
-                  >
-                    {site.contact.email}
-                  </a>
-                </p>
-                <p>
-                  WhatsApp:{" "}
-                  <a
-                    href={getWhatsAppUrl()}
-                    className="transition-colors hover:text-ubari-ink"
-                  >
-                    {site.contact.phone}
-                  </a>
-                </p>
-                <p>
-                  Telefone:{" "}
-                  <a
-                    href={site.contact.phoneHref}
-                    className="transition-colors hover:text-ubari-ink"
-                  >
-                    {site.contact.phone}
-                  </a>
-                </p>
-                <div className="space-y-1 pt-1">
-                  <p>{site.hours.weekdays}</p>
-                  <p>{site.hours.saturday}</p>
-                </div>
-                <p className="pt-1">{site.address.full}</p>
-              </div>
-            </div>
+          <div className="mt-14 border-t border-line pt-6 text-center">
+            <Link href="/" aria-label="Ubari — página inicial" className="inline-block">
+              <Image src="/brand/logo.png" alt="Ubari" width={264} height={328} className="mx-auto h-12 w-auto" />
+            </Link>
+            <p className="text-small mt-4 text-ink-soft">
+              © Todos os direitos reservados. {site.name} · {site.address.neighborhood}, {site.address.city}
+            </p>
           </div>
         </div>
       </div>

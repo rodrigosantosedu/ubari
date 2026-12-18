@@ -84,7 +84,7 @@ export const history = {
 } as const;
 
 export const team = {
-  title: "Nossa Equipe",
+  title: "Nossa equipe",
   body: [
     "Cuidar da mente, do corpo e do aprendizado exige mais do que técnica; exige escuta atenta, respeito e uma entrega genuína. Na Ubari, reunimos um time de excelência — psicólogos, nutricionista e psicopedagogo — unidos por um único propósito: transformar vidas com segurança, ética e profunda sensibilidade.",
     "Nossos profissionais combinam anos de experiência de mercado com uma abordagem acolhedora, onde cada atendimento é conduzido com a máxima responsabilidade técnica e uma gentileza que aquece desde o primeiro instante.",
@@ -97,27 +97,27 @@ export const team = {
 } as const;
 
 export const objectives = {
-  title: "Nossos Objetivos e Compromissos",
+  title: "Nossos objetivos e compromissos",
   intro:
     "A existência do UBARI Espaço de Psicologia e Saúde é guiada por pilares fundamentais que orientam cada atendimento:",
   items: [
     {
-      title: "Promover a Saúde Mental e o Bem-Estar Emocional",
+      title: "Promover a saúde mental e o bem-estar emocional",
       description:
         "Oferecer psicoterapia ética e embasada cientificamente (com abordagens como TCC, Gestalt-terapia e Psicanálise) para o tratamento de ansiedade, depressão, estresse e busca por autoconhecimento.",
     },
     {
-      title: "Oferecer Cuidado Integrado e Multidisciplinar",
+      title: "Oferecer cuidado integrado e multidisciplinar",
       description:
         "Conectar o suporte psicológico ao acompanhamento nutricional (focado em comportamento alimentar e qualidade de vida) e à intervenção psicopedagógica (voltada para o desenvolvimento cognitivo e autonomia nos estudos).",
     },
     {
-      title: "Garantir Acolhimento e Ética Profissional",
+      title: "Garantir acolhimento e ética profissional",
       description:
         "Manter um espaço seguro, inclusivo e humanizado, respeitando a individualidade, a história e o tempo de cada paciente — crianças, adolescentes e adultos.",
     },
     {
-      title: "Facilitar o Acesso à Saúde de Qualidade",
+      title: "Facilitar o acesso à saúde de qualidade",
       description:
         "Disponibilizar atendimento clínico presencial e online, levando suporte especializado com flexibilidade, sigilo e comprometimento.",
     },
@@ -129,7 +129,7 @@ export const services = [
     slug: "adultos",
     title: "Terapia para Adultos",
     href: "/atendimentos/adultos",
-    image: "/images/placeholders/servico-adultos.svg",
+    image: "/images/ubari/servico-psicologia.jpg",
     alt: "Sala de atendimento adulto com poltronas e luz natural",
     summary:
       "Sessões semanais com escuta ética e sem julgamentos. Pontualidade, privacidade e um espaço para desacelerar.",
@@ -144,7 +144,7 @@ export const services = [
     slug: "infantil-e-familia",
     title: "Infantil & Família",
     href: "/atendimentos/infantil-e-familia",
-    image: "/images/placeholders/servico-infantil.svg",
+    image: "/images/ubari/infantil-caixa-de-areia.jpg",
     alt: "Sala infantil com materiais lúdicos e ambiente seguro",
     summary:
       "De 3 a 9 anos: arte, ludicidade e protagonismo da criança. Orientação aos pais a cada 4 encontros.",
@@ -159,7 +159,7 @@ export const services = [
     slug: "online",
     title: "Online no Brasil e no Exterior",
     href: "/atendimentos/online",
-    image: "/images/placeholders/servico-online.svg",
+    image: "/images/ubari/online-atendimento.jpg",
     alt: "Ambiente preparado para sessão de terapia online",
     summary:
       "Terapia em português com quem entende sua cultura. Horários compatíveis com o seu fuso (EUA, Canadá, Europa).",

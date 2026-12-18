@@ -1,29 +1,22 @@
 import { Hero } from "@/components/home/Hero";
+import { Stats } from "@/components/home/Stats";
+import { Statement } from "@/components/home/Statement";
 import { SplitBand } from "@/components/home/SplitBand";
 import { FullBleed } from "@/components/home/FullBleed";
 import { Objectives } from "@/components/home/Objectives";
 import { Differentials } from "@/components/home/Differentials";
-import { SpaceGallery } from "@/components/home/SpaceGallery";
-import { site } from "@/content/site";
 import { history, team } from "@/content/home";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <SplitBand
-        compact
-        title={site.manifesto}
-        body={site.puv}
-        image="/images/ubari/home-saude-fachada.jpg"
-        alt="Fachada do casarão da Ubari no Taquaral"
-        imageSide="right"
-        href="/agendar"
-        cta="Agendar consulta"
-      />
+      <Stats />
+      <Statement />
+      <Differentials />
       <FullBleed
         eyebrow="Ubari · Taquaral, Campinas"
-        title="uma história com mais de 14 anos."
+        title="Um refúgio de escuta qualificada"
         body="Cuidado integral, ético e humanizado para a saúde mental, emocional e cognitiva."
         image="/images/ubari/home-banner-sacada.jpg"
         alt="Sacada e área externa da Ubari"
@@ -38,6 +31,7 @@ export default function HomePage() {
         image={history.image}
         alt={history.alt}
         imageSide="left"
+        tone="paper"
       />
       <SplitBand
         id="equipe"
@@ -48,10 +42,9 @@ export default function HomePage() {
         imageSide="right"
         href={team.href}
         cta={team.cta}
+        tone="cream"
       />
       <Objectives />
-      <Differentials />
-      <SpaceGallery />
     </>
   );
 }

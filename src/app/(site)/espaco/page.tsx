@@ -1,69 +1,84 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { spacePhotos } from "@/content/home";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { PageHero } from "@/components/page/PageHero";
+import { CtaBand } from "@/components/page/CtaBand";
+import { SectionIntro } from "@/components/page/SectionIntro";
 import { FadeIn } from "@/components/ui/FadeIn";
 
 export const metadata: Metadata = {
   title: "O Espaço",
   description:
-    "Tour pelo casarão da Ubari no Taquaral, Campinas: fachada, recepção, salas, sala infantil, jardim e detalhes acolhedores.",
+    "Conheça o casarão da Ubari no Taquaral, Campinas: fachada, recepção, sacada, jardim e detalhes acolhedores.",
 };
+
+type Shot = {
+  title: string;
+  image: string;
+  alt: string;
+  span: string;
+  height: string;
+  position?: string;
+};
+
+const shots: readonly Shot[] = [
+  { title: "Sacada e jardim", image: "/images/ubari/galeria-sacada-jardim.jpg", alt: "Sacada e jardim do casarão da Ubari", span: "md:col-span-8", height: "h-[320px] md:h-[460px]", position: "center 60%" },
+  { title: "Casarão", image: "/images/ubari/galeria-casarao-placa.jpg", alt: "Placa da Ubari na fachada do casarão", span: "md:col-span-4", height: "h-[380px] md:h-[460px]", position: "center 35%" },
+  { title: "Ambiente interno", image: "/images/ubari/galeria-ambiente-interno.jpg", alt: "Recepção com mural e lustre", span: "md:col-span-4", height: "h-[380px] md:h-[460px]" },
+  { title: "Recepção", image: "/images/ubari/galeria-recepcao.jpg", alt: "Detalhes artesanais na recepção da Ubari", span: "md:col-span-8", height: "h-[320px] md:h-[460px]" },
+  { title: "Fachada", image: "/images/ubari/galeria-fachada.jpg", alt: "Fachada do casarão da Ubari no Taquaral", span: "md:col-span-5", height: "h-[380px] md:h-[460px]", position: "center 40%" },
+  { title: "Área externa", image: "/images/ubari/galeria-area-externa.jpg", alt: "Vista da sacada e do estacionamento", span: "md:col-span-7", height: "h-[320px] md:h-[460px]" },
+];
 
 export default function EspacoPage() {
   return (
     <>
-      <section className="bg-ubari-forest pb-16 pt-32 md:pt-40">
-        <div className="container-ubari">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-ubari-clay">
-            O Espaço
-          </p>
-          <h1 className="max-w-3xl font-display text-display-md text-ubari-cream md:text-display-lg">
-            Um refúgio urbano no Taquaral
-          </h1>
-          <p className="mt-5 max-w-xl text-ubari-cream/80">
-            Saúde, bem-estar e qualidade de vida. Fotos reais do casarão em breve —
-            proporções e legendas já preparadas.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="O espaço"
+        title="Um refúgio urbano no Taquaral"
+        body="Saúde, bem-estar e qualidade de vida em um casarão pensado para conforto, privacidade e a sensação de casa."
+        image="/images/ubari/home-saude-fachada.jpg"
+        alt="Sacada do casarão da Ubari com o logotipo na fachada"
+        position="center 45%"
+        size="compact"
+        actions={[{ href: "/agendar", label: "Agendar sessão" }]}
+      />
 
-      <section className="section-padding bg-ubari-cream">
+      <section className="bg-paper py-12 md:py-20">
         <div className="container-ubari">
-          <SectionHeading
-            title="Ambientes"
-            description="Cada canto pensado para conforto, privacidade e a sensação de casa."
-            className="mb-12"
+          <SectionIntro
+            eyebrow="Ambientes"
+            title="Cada canto pensado para acolher"
+            description="Do jardim à recepção, o casarão foi preparado para que a sua chegada seja tranquila."
+            className="mb-10 md:mb-14"
           />
-          <div className="grid gap-6 md:grid-cols-2">
-            {spacePhotos.map((photo, i) => (
-              <FadeIn key={photo.title} delay={i * 0.05}>
+          <div className="grid gap-6 md:grid-cols-12">
+            {shots.map((shot, i) => (
+              <FadeIn key={shot.title} delay={(i % 2) * 0.06} className={shot.span}>
                 <figure>
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-sm">
+                  <div className={`relative overflow-hidden rounded-[4px] ${shot.height}`}>
                     <Image
-                      src={photo.image}
-                      alt={photo.alt}
+                      src={shot.image}
+                      alt={shot.alt}
                       fill
-                      quality={50}
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, 66vw"
+                      className="img-zoom object-cover"
+                      style={{ objectPosition: shot.position ?? "center" }}
                     />
                   </div>
-                  <figcaption className="mt-3 font-display text-lg text-ubari-ink">
-                    {photo.title}
-                  </figcaption>
+                  <figcaption className="eyebrow mt-4">{shot.title}</figcaption>
                 </figure>
               </FadeIn>
             ))}
           </div>
-          <div className="mt-14 text-center">
-            <Link href="/agendar" className="btn-cta">
-              Agendar sessão
-            </Link>
-          </div>
         </div>
       </section>
+
+      <CtaBand
+        title="Venha nos visitar"
+        body="Agende uma consulta e conheça de perto o nosso espaço."
+        image="/images/ubari/home-banner-sacada.jpg"
+        alt="Recepção da Ubari"
+      />
     </>
   );
 }

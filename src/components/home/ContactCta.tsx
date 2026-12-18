@@ -4,15 +4,12 @@ import { LeadForm } from "@/components/forms/LeadForm";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
-/** Equivalente ao "Fale conosco" da Kurotel */
 export function ContactCta() {
   return (
     <section id="agendar" className="section-padding bg-ubari-cream">
       <div className="container-ubari">
         <FadeIn className="mx-auto mb-14 max-w-2xl text-center">
-          <h2 className="font-serif text-display-md text-ubari-ink">
-            Fale conosco
-          </h2>
+          <h2 className="text-h2 text-ink">Fale conosco</h2>
           <p className="mt-5 font-sans text-sm font-light text-ubari-mute">
             Dê o primeiro passo. Estamos aqui para te acolher.
           </p>
@@ -24,9 +21,9 @@ export function ContactCta() {
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="block border border-ubari-line bg-white p-5 transition-colors hover:border-ubari-ink"
+              className="block rounded-2xl bg-white p-5 transition-shadow hover:shadow-[0_4px_20px_rgba(0,0,0,0.1)]"
             >
-              <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-ubari-mute">
+              <p className="eyebrow">
                 WhatsApp
               </p>
               <p className="mt-2 font-serif text-xl text-ubari-ink">
@@ -35,9 +32,9 @@ export function ContactCta() {
             </a>
             <a
               href={site.contact.phoneHref}
-              className="block border border-ubari-line bg-white p-5 transition-colors hover:border-ubari-ink"
+              className="block rounded-2xl bg-white p-5 transition-shadow hover:shadow-[0_4px_20px_rgba(0,0,0,0.1)]"
             >
-              <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-ubari-mute">
+              <p className="eyebrow">
                 Telefone
               </p>
               <p className="mt-2 font-serif text-xl text-ubari-ink">
@@ -46,9 +43,9 @@ export function ContactCta() {
             </a>
             <a
               href={`mailto:${site.contact.email}`}
-              className="block border border-ubari-line bg-white p-5 transition-colors hover:border-ubari-ink"
+              className="block rounded-2xl bg-white p-5 transition-shadow hover:shadow-[0_4px_20px_rgba(0,0,0,0.1)]"
             >
-              <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-ubari-mute">
+              <p className="eyebrow">
                 E-mail
               </p>
               <p className="mt-2 font-serif text-xl text-ubari-ink">

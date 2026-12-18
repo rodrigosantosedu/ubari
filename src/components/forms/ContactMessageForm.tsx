@@ -52,19 +52,19 @@ export function ContactMessageForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-10 flex flex-col gap-5">
+    <form onSubmit={onSubmit} className="mt-8 flex flex-col gap-7">
       <Field label="Nome" name="name" required />
       <Field label="E-mail" name="email" type="email" required />
       <Field label="Telefone" name="phone" type="tel" required />
       <label className="block">
-        <span className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[3px]">
+        <span className="field-label">
           Mensagem
         </span>
         <textarea
           name="message"
           required
-          rows={4}
-          className="w-full border border-black/15 bg-transparent px-3 py-3 font-sans text-base outline-none focus:border-black"
+          rows={3}
+          className="field"
         />
       </label>
       <label className="flex items-start gap-3 font-sans text-xs leading-5 text-[#636768]">
@@ -77,7 +77,7 @@ export function ContactMessageForm() {
       <button
         type="submit"
         disabled={status === "loading"}
-        className="btn-outline-dark w-full py-[22px] disabled:opacity-60"
+        className="btn-outline-dark w-full py-[20px] disabled:opacity-60"
       >
         {status === "loading" ? "Enviando" : "Enviar mensagem"}
       </button>
@@ -104,14 +104,14 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-2 block font-sans text-[10px] font-medium uppercase tracking-[3px]">
+      <span className="field-label">
         {label}
       </span>
       <input
         name={name}
         type={type}
         required={required}
-        className="w-full border border-black/15 bg-transparent px-3 py-3 font-sans text-base outline-none focus:border-black"
+        className="field"
       />
     </label>
   );

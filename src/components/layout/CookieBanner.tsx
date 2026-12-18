@@ -53,31 +53,36 @@ export function CookieBanner() {
         <div
           role="dialog"
           aria-label="Consentimento de cookies"
-          className="fixed bottom-4 left-4 z-50 max-w-sm border border-ubari-line bg-white p-5 shadow-sm md:bottom-6 md:left-6"
+          className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-[1100px] flex-col gap-4 rounded-2xl bg-white p-5 shadow-[0_8px_40px_rgba(0,0,0,0.18)] md:inset-x-6 md:bottom-6 md:flex-row md:items-center md:justify-between md:gap-8 md:p-6"
         >
-          <p className="font-sans text-xs font-light leading-relaxed text-ubari-mute">
-            Ao utilizar este website você concorda com o uso de cookies para
-            tornar a navegação possível, analisar métricas e contribuir com
-            estratégias de marketing. Veja nossa{" "}
-            <a href="/politica-de-privacidade" className="underline">
-              Política de Privacidade
-            </a>
-            .
-          </p>
-          <div className="mt-4 flex flex-wrap gap-3">
+          <div>
+            <p className="font-serif text-lg leading-tight text-ink">
+              Uso de cookies por nosso site.
+            </p>
+            <p className="mt-2 font-sans text-xs leading-relaxed text-ink-soft">
+              Ao utilizar este website você concorda com o uso de cookies para
+              tornar a navegação possível, analisar métricas e contribuir com
+              estratégias de marketing. Veja nossa{" "}
+              <a href="/politica-de-privacidade" className="underline">
+                Política de Privacidade
+              </a>
+              .
+            </p>
+          </div>
+          <div className="flex shrink-0 items-center gap-3">
             <button
               type="button"
               onClick={() => decide("denied")}
-              className="font-sans text-[10px] uppercase tracking-[0.15em] text-ubari-mute hover:text-ubari-ink"
+              className="rounded-full border border-line px-5 py-3 font-sans text-xs uppercase tracking-[1px] text-ink-soft transition-colors hover:border-ink hover:text-ink"
             >
               Recusar
             </button>
             <button
               type="button"
               onClick={() => decide("granted")}
-              className="font-sans text-[10px] uppercase tracking-[0.15em] text-ubari-ink underline underline-offset-4"
+              className="rounded-full border border-ink bg-ink px-5 py-3 font-sans text-xs uppercase tracking-[1px] text-white transition-opacity hover:opacity-80"
             >
-              Concordar
+              Concordar →
             </button>
           </div>
         </div>

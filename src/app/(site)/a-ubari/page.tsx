@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
+import { history, pillars } from "@/content/home";
 import { site } from "@/content/site";
-import { pillars } from "@/content/home";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { FadeIn } from "@/components/ui/FadeIn";
-import { TreeWatermark } from "@/components/ui/TreeWatermark";
+import { PageHero } from "@/components/page/PageHero";
+import { OverlapCard } from "@/components/page/OverlapCard";
+import { FeatureCards } from "@/components/page/FeatureCards";
+import { CtaBand } from "@/components/page/CtaBand";
+import { SplitBand } from "@/components/home/SplitBand";
+import { FullBleed } from "@/components/home/FullBleed";
+import { Objectives } from "@/components/home/Objectives";
 
 export const metadata: Metadata = {
   title: "A Ubari",
@@ -16,88 +18,69 @@ export const metadata: Metadata = {
 export default function AUbariPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-ubari-forest pb-20 pt-32 md:pb-28 md:pt-40">
-        <TreeWatermark className="right-10 top-24 h-48 text-ubari-clay md:h-64" />
-        <div className="container-ubari relative">
-          <FadeIn>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-ubari-clay">
-              A Ubari
-            </p>
-            <h1 className="max-w-3xl font-display text-display-md text-ubari-cream md:text-display-lg">
-              {site.manifesto}
-            </h1>
-            <div className="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-ubari-cream/80 md:text-lg">
-              {site.puv.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-          </FadeIn>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="A Ubari"
+        title={site.manifesto}
+        body="Um espaço de parada e acolhimento no Taquaral, dedicado ao equilíbrio emocional e ao reencontro de si."
+        image="/images/ubari/hero-fachada.jpg"
+        alt="Fachada do casarão da Ubari no Taquaral, Campinas"
+        position="center 60%"
+        actions={[
+          { href: "/agendar", label: "Agendar sessão" },
+          { href: "#equipe", label: "Conheça a equipe" },
+        ]}
+      />
 
-      <section className="section-padding bg-ubari-cream">
-        <div className="container-ubari grid items-center gap-12 lg:grid-cols-12">
-          <FadeIn className="relative aspect-[4/5] overflow-hidden rounded-sm lg:col-span-5">
-            <Image
-              src="/images/ubari/a-ubari-fundadora.jpg"
-              alt="Fundadoras da Ubari"
-              fill
-              quality={50}
-              className="object-cover"
-              sizes="40vw"
-            />
-          </FadeIn>
-          <FadeIn className="lg:col-span-7" delay={0.1}>
-            <SectionHeading
-              eyebrow="Nossa história"
-              title="Nascida do desejo de acolher de verdade"
-            />
-            <p className="mt-6 text-base leading-relaxed text-ubari-muted">
-              Em {site.foundedYear}, {site.founders} fundaram a Ubari em um
-              casarão no Taquaral, perto da Lagoa. A ideia era simples e rara:
-              um espaço de psicologia com carinha de casa — o oposto de clínica
-              hospitalar ou de atendimento massificado.
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-ubari-muted">
-              Desde então, cuidamos de adultos, famílias e brasileiros no
-              exterior com o mesmo compromisso: vínculo contínuo, escuta ética e
-              individualização.
-            </p>
-          </FadeIn>
-        </div>
-      </section>
+      <OverlapCard
+        title="Uma história de escuta qualificada"
+        items={[
+          { value: "2012", label: "ano de fundação do consultório, em Campinas" },
+          { value: "4", label: "especialidades integradas em um só espaço" },
+          { value: "2", label: "modalidades de atendimento: presencial e online" },
+        ]}
+      />
 
-      <section className="section-padding bg-ubari-sand">
-        <div className="container-ubari">
-          <SectionHeading
-            eyebrow="Filosofia"
-            title="Os três pilares"
-            align="center"
-            className="mb-12"
-          />
-          <div className="grid gap-8 md:grid-cols-3">
-            {pillars.map((p, i) => (
-              <FadeIn key={p.id} delay={i * 0.08}>
-                <h3 className="font-display text-2xl text-ubari-ink">{p.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-ubari-muted">
-                  {p.description}
-                </p>
-              </FadeIn>
-            ))}
-          </div>
-          <FadeIn className="mx-auto mt-14 max-w-2xl text-center">
-            <p className="font-display text-xl italic text-ubari-ink md:text-2xl">
-              Individuação: uma jornada de autoconhecimento que respeita a sua
-              história e a sua autonomia.
-            </p>
-          </FadeIn>
-          <div className="mt-10 text-center">
-            <Link href="/agendar" className="btn-cta">
-              Agendar sessão
-            </Link>
-          </div>
-        </div>
-      </section>
+      <SplitBand
+        eyebrow="Nossa história"
+        title={history.title}
+        body={history.body}
+        image="/images/ubari/a-ubari-fundadora.jpg"
+        alt="Fundadora da Ubari na recepção do casarão"
+        position="center 20%"
+        imageSide="left"
+        stretch
+      />
+
+      <FeatureCards
+        eyebrow="Filosofia"
+        title="Os três pilares do nosso cuidado"
+        description="Individuação: uma jornada de autoconhecimento que respeita a sua história e a sua autonomia."
+        items={pillars.map((p) => ({ title: p.title, body: p.description }))}
+        columns={3}
+      />
+
+      <span id="equipe" className="block scroll-mt-24" aria-hidden />
+      <FullBleed
+        eyebrow="Equipe"
+        title="Nossa equipe"
+        body="Psicólogos, nutricionista e psicopedagogo unidos por um único propósito: transformar vidas com segurança, ética e profunda sensibilidade."
+        image="/images/ubari/home-equipe.jpg"
+        alt="Equipe da Ubari reunida na recepção"
+        primaryHref="/agendar"
+        primaryLabel="Agendar consulta"
+        secondaryHref="/contato"
+        secondaryLabel="Fale conosco"
+      />
+
+      <Objectives />
+
+      <CtaBand
+          title="Venha conhecer a Ubari"
+          body="Agende uma consulta e sinta de perto o acolhimento do nosso casarão."
+          image="/images/ubari/galeria-sacada-jardim.jpg"
+          alt="Sacada e jardim do casarão da Ubari"
+          position="center 60%"
+      />
     </>
   );
 }

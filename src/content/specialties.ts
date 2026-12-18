@@ -66,7 +66,7 @@ export const specialties: readonly SpecialtyContent[] = [
     metaDescription:
       "Psicologia presencial e online na UBARI: escuta ética, autoconhecimento e bem-estar emocional.",
     hero: {
-      title: "PSICOLOGIA PRESENCIAL E ONLINE",
+      title: "Psicologia presencial e online",
       body: "Seu espaço seguro para cuidar da saúde mental, autoconhecimento e bem-estar emocional.",
       image: "/images/ubari/psicologia-hero.jpg",
       alt: "Fachada do casarão da UBARI no Taquaral",
@@ -92,15 +92,15 @@ export const specialties: readonly SpecialtyContent[] = [
       ],
     },
     story: {
-      eyebrow: "TRADIÇÃO EM DESENVOLVIMENTO E TRANSFORMAÇÃO",
-      title: "CADA DIA É UMA PEQUENA VIDA",
+      eyebrow: "Tradição em desenvolvimento e transformação",
+      title: "Cada dia é uma pequena vida",
       body: "No UBARI Espaço de Psicologia, oferecemos atendimento psicológico individual (presencial e online), fundamentado em uma escuta ética, humanizada e acolhedora. Se você busca uma psicóloga especialista para lidar com ansiedade, estresse, desafios emocionais ou simplesmente deseja iniciar uma jornada de autoconhecimento e desenvolvimento pessoal, nosso consultório está pronto para te acompanhar.",
       image: "/images/ubari/psicologia-consultorio.jpg",
       alt: "Consultório de psicologia da Ubari",
     },
     approaches: {
       title:
-        "ABORDAGEM CLÍNICA (PSICOLOGIA/PSICOTERAPIA) - PRESENCIAL E ONLINE",
+        "Abordagem clínica (psicologia/psicoterapia) — presencial e online",
       items: [
         {
           title: "Terapia Cognitivo-Comportamental (TCC)",
@@ -158,22 +158,22 @@ export const specialties: readonly SpecialtyContent[] = [
     metaDescription:
       "Nutrição presencial e online na UBARI: reeducação alimentar, emagrecimento saudável e qualidade de vida.",
     hero: {
-      title: "NUTRIÇÃO PRESENCIAL E ONLINE",
+      title: "Nutrição presencial e online",
       body: "Seu espaço seguro para cuidar da sua saúde. Personalizado para reeducação alimentar, emagrecimento saudável e qualidade de vida.",
-      image: "/images/ubari/psicologia-consultorio.jpg",
-      alt: "Ambiente da UBARI preparado para atendimento",
+      image: "/images/ubari/nutricao-sacada.jpg",
+      alt: "Sacada e fachada do casarão da UBARI",
     },
     story: {
       title:
         "Seu espaço acolhedor para nutrir o corpo, respeitar sua rotina e construir hábitos saudáveis com leveza e sem culpa.",
       body: "Na UBARI, acolhemos você em atendimento nutricional personalizado (presencial e online). Se você busca reeducação alimentar, melhora da disposição ou quer construir uma rotina mais saudável sem restrições extremas e sem culpa, nosso consultório está pronto para te acompanhar.",
-      image: "/images/espaco/sacada.jpg",
-      alt: "Sacada e área externa da UBARI",
+      image: "/images/ubari/home-historia-recepcao.jpg",
+      alt: "Sala de estar acolhedora da UBARI",
     },
     serviceCards: {
       items: [
         {
-          title: "Quero Emagrecer com Saúde.",
+          title: "Quero emagrecer com saúde",
           body: "Para quem busca reduzir gordura corporal de forma consistente, sem recorrer a restrições extremas ou dietas difíceis de sustentar.",
           bullets: [
             "Reeducação alimentar adaptada à sua rotina",
@@ -182,7 +182,7 @@ export const specialties: readonly SpecialtyContent[] = [
           ],
         },
         {
-          title: "Quero Ganhar Massa Muscular.",
+          title: "Quero ganhar massa muscular",
           body: "Para quem deseja otimizar a alimentação e estruturar uma estratégia nutricional compatível com seus objetivos de hipertrofia e desempenho.",
           bullets: [
             "Planejamento alimentar focado em ganho de massa magra",
@@ -191,7 +191,7 @@ export const specialties: readonly SpecialtyContent[] = [
           ],
         },
         {
-          title: "Quero Melhorar Minha Relação com a Alimentação.",
+          title: "Quero melhorar minha relação com a alimentação",
           body: "Para quem busca superar o ciclo de culpa e restrição, tratando questões emocionais e clínicas ligadas ao comportamento alimentar.",
           bullets: [
             "Comer emocional e compulsão alimentar",
@@ -200,7 +200,7 @@ export const specialties: readonly SpecialtyContent[] = [
           ],
         },
         {
-          title: "Atendimento Inclusivo para a Comunidade LGBTQIAPN+.",
+          title: "Atendimento inclusivo para a comunidade LGBTQIAPN+",
           body: "Para quem procura um espaço seguro, ético e livre de julgamentos, com acompanhamento nutricional especializado para suas necessidades individuais.",
           bullets: [
             "Acompanhamento nutricional para pessoas trans (em hormonização cruzada ou não)",
@@ -243,7 +243,7 @@ export const specialties: readonly SpecialtyContent[] = [
     metaDescription:
       "Psicopedagogia presencial na UBARI: dificuldades escolares, desenvolvimento cognitivo e autonomia nos estudos.",
     hero: {
-      title: "PSICOPEDAGOGIA PRESENCIAL",
+      title: "Psicopedagogia presencial",
       body: "Seu espaço seguro para estimular o potencial de aprendizagem. Atendimento personalizado para dificuldades escolares, desenvolvimento cognitivo, autonomia nos estudos e superar barreiras na aprendizagem.",
       image: "/images/ubari/psicopedagogia-caixa-de-areia.jpg",
       alt: "Caixa de areia com miniaturas usada nas sessões",
@@ -258,19 +258,19 @@ export const specialties: readonly SpecialtyContent[] = [
     serviceCards: {
       items: [
         {
-          title: "ALFABETIZAÇÃO",
+          title: "Alfabetização",
           body: "Avaliação e intervenção psicopedagógica e psicomotora, com foco em alfabetização, leitura, escrita, matemática, atenção, memória, linguagem e funções executivas.",
         },
         {
-          title: "COORDENAÇÃO MOTORA",
+          title: "Coordenação motora",
           body: "Desenvolvimento motor, esquema corporal, lateralidade, orientação espacial e coordenação motora.",
         },
         {
-          title: "ACOMPANHAMENTO ESCOLAR",
+          title: "Acompanhamento escolar",
           body: "Orientação familiar, acompanhamento da evolução e trabalho em parceria com escola e equipe interdisciplinar.",
         },
         {
-          title: "DIFICULDADES DE APRENDIZAGEM",
+          title: "Dificuldades de aprendizagem",
           body: "Intervenção nas dificuldades de aprendizagem, dislexia, discalculia, deficiência intelectual e TDAH.",
         },
       ],
@@ -283,13 +283,13 @@ export const specialties: readonly SpecialtyContent[] = [
     metaDescription:
       "Avaliação psicológica e neuropsicologia na UBARI: TDAH, TEA, demências, laudos e avaliação cognitiva especializada.",
     hero: {
-      title: "AVALIAÇÃO PSICOLÓGICA",
+      title: "Avaliação psicológica",
       body: "Investigação cuidadosa de hipóteses diagnósticas, funcionamento cognitivo e demandas específicas — com laudos claros, éticos e úteis para o seu próximo passo.",
       image: "/images/ubari/avaliacao-livros.jpg",
       alt: "Livros e testes usados nas avaliações",
     },
     story: {
-      eyebrow: "NEUROPSICOLOGIA",
+      eyebrow: "Neuropsicologia",
       title: "Diagnóstico diferencial com responsabilidade",
       body: "Cada avaliação combina entrevista, instrumentos reconhecidos e análise clínica. O resultado não é só um documento: é um mapa para decisões de cuidado, escola, trabalho ou cirurgia.",
       image: "/images/ubari/hero-recepcao.jpg",

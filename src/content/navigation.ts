@@ -3,8 +3,7 @@ export const desktopNav = [
   { label: "Nutrição", href: "/nutricao" },
   { label: "Psicopedagogia", href: "/psicopedagogia" },
   { label: "Avaliação psicológica", href: "/avaliacao-psicologica" },
-  { label: "UBARI", href: "/a-ubari" },
-  { label: "BLOG", href: "/blog" },
+  { label: "Ubari", href: "/a-ubari" },
 ] as const;
 
 export const mainNav = [
@@ -12,8 +11,7 @@ export const mainNav = [
   { label: "Nutrição", href: "/nutricao" },
   { label: "Psicopedagogia", href: "/psicopedagogia" },
   { label: "Avaliação psicológica", href: "/avaliacao-psicologica" },
-  { label: "UBARI", href: "/a-ubari" },
-  { label: "BLOG", href: "/blog" },
+  { label: "Ubari", href: "/a-ubari" },
 ] as const;
 
 export const secondaryNav = [
@@ -30,9 +28,8 @@ export const secondaryNav = [
 export const footerNav = {
   mapa: [
     { label: "Home", href: "/" },
-    { label: "UBARI", href: "/a-ubari" },
+    { label: "Ubari", href: "/a-ubari" },
     { label: "O espaço", href: "/espaco" },
-    { label: "Blog", href: "/blog" },
     { label: "Trabalhe conosco", href: "/contato#trabalhe-conosco" },
     { label: "Política de Privacidade", href: "/politica-de-privacidade" },
   ],

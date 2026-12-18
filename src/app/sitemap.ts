@@ -1,6 +1,5 @@
 import { MetadataRoute } from "next";
 import { site } from "@/content/site";
-import { getAllPosts } from "@/content/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.siteUrl;
@@ -15,7 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/atendimentos/infantil-e-familia",
     "/atendimentos/online",
     "/espaco",
-    "/blog",
     "/contato",
     "/agendar",
     "/politica-de-privacidade",
@@ -26,12 +24,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === "" ? 1 : 0.7,
   }));
 
-  const blogRoutes = getAllPosts().map((p) => ({
-    url: `${base}/blog/${p.slug}`,
-    lastModified: new Date(p.date),
-    changeFrequency: "monthly" as const,
-    priority: 0.5,
-  }));
-
-  return [...staticRoutes, ...blogRoutes];
+  return staticRoutes;
 }

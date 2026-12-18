@@ -1,24 +1,37 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Lato } from "next/font/google";
+import localFont from "next/font/local";
+import { Newsreader } from "next/font/google";
 import { CookieBanner } from "@/components/layout/CookieBanner";
 import { site } from "@/content/site";
 import { buildLocalBusinessSchema } from "@/lib/schema";
 import "./globals.css";
 
-/** Serifada elegante — títulos (ritmo Kurotel) */
-const serif = Cormorant_Garamond({
+/** Serifa de títulos — peso regular, no máximo 500 */
+const serif = Newsreader({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "variable",
+  axes: ["opsz"],
   variable: "--font-serif",
   display: "swap",
 });
 
-/** Sans limpa — UI e corpo */
-const sans = Lato({
-  subsets: ["latin"],
-  weight: ["300", "400", "700"],
+/** Sans de corpo — Switzer (Fontshare, licença gratuita para uso comercial) */
+const sans = localFont({
+  src: [
+    {
+      path: "../fonts/Switzer-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../fonts/Switzer-Medium.woff2",
+      weight: "500",
+      style: "normal",
+    },
+  ],
   variable: "--font-sans",
   display: "swap",
+  fallback: ["Inter", "system-ui", "sans-serif"],
 });
 
 export const metadata: Metadata = {

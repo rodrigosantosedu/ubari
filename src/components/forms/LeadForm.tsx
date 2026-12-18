@@ -107,7 +107,7 @@ export function LeadForm({
     return (
       <div
         className={cn(
-          "border border-ubari-line bg-white p-6 md:p-8",
+          "bg-white p-6 md:p-10",
           className
         )}
       >
@@ -164,14 +164,14 @@ export function LeadForm({
       onSubmit={handleSubmit(onSubmit)}
       onFocus={markStart}
       className={cn(
-        "border border-ubari-line bg-white p-5 md:p-8",
+        "bg-white p-6 md:p-10",
         className
       )}
       noValidate
     >
       {/* Progress */}
       <div className="mb-8">
-        <div className="mb-2 flex justify-between font-serif text-[11px] tracking-[0.1em] text-ubari-mute">
+        <div className="mb-2 flex justify-between font-sans text-[11px] uppercase tracking-[0.3em] text-ubari-mute">
           <span>
             Etapa {step} de {STEPS}
           </span>
@@ -179,7 +179,7 @@ export function LeadForm({
         </div>
         <div className="h-px overflow-hidden bg-ubari-line">
           <div
-            className="h-full bg-ubari-gold transition-all duration-300"
+            className="h-full bg-ink transition-all duration-300"
             style={{ width: `${(step / STEPS) * 100}%` }}
           />
         </div>
@@ -187,7 +187,7 @@ export function LeadForm({
 
       {step === 1 && (
         <fieldset className="space-y-6">
-          <legend className="font-serif text-xl text-ubari-ink">
+          <legend className="font-serif text-2xl text-ubari-ink">
             Para quem é o atendimento?
           </legend>
           <div className="grid gap-3">
@@ -200,7 +200,7 @@ export function LeadForm({
             ).map(([value, label]) => (
               <label
                 key={value}
-                className="flex cursor-pointer items-center gap-3 border border-ubari-line px-4 py-3 has-[:checked]:border-ubari-gold has-[:checked]:bg-ubari-cream"
+                className="flex cursor-pointer items-center gap-3 rounded-full border border-line px-5 py-3 transition-colors hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-cream"
               >
                 <input
                   type="radio"
@@ -217,7 +217,7 @@ export function LeadForm({
           </div>
 
           <div>
-            <p className="mb-3 font-serif text-xl text-ubari-ink">Modalidade</p>
+            <p className="mb-3 font-serif text-2xl text-ubari-ink">Modalidade</p>
             <div className="grid gap-3">
               {(
                 [
@@ -228,7 +228,7 @@ export function LeadForm({
               ).map(([value, label]) => (
                 <label
                   key={value}
-                  className="flex cursor-pointer items-center gap-3 border border-ubari-line px-4 py-3 has-[:checked]:border-ubari-gold has-[:checked]:bg-ubari-cream"
+                  className="flex cursor-pointer items-center gap-3 rounded-full border border-line px-5 py-3 transition-colors hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-cream"
                 >
                   <input
                     type="radio"
@@ -246,17 +246,17 @@ export function LeadForm({
               </p>
             )}
             {modality === "online_exterior" && (
-              <div className="mt-4">
+              <div className="mt-6">
                 <label
                   htmlFor="countryTimezone"
-                  className="mb-1 block text-sm text-ubari-ink"
+                  className="field-label"
                 >
                   País / fuso horário
                 </label>
                 <input
                   id="countryTimezone"
                   {...register("countryTimezone")}
-                  className="w-full border border-ubari-line bg-white px-3 py-2.5 text-sm"
+                  className="field"
                   placeholder="Ex.: Canadá — Toronto (GMT-4)"
                 />
                 {errors.countryTimezone && (
@@ -272,7 +272,7 @@ export function LeadForm({
 
       {step === 2 && (
         <fieldset className="space-y-6">
-          <legend className="font-serif text-xl text-ubari-ink">
+          <legend className="font-serif text-2xl text-ubari-ink">
             Forma de atendimento
           </legend>
           <div className="grid gap-3">
@@ -285,7 +285,7 @@ export function LeadForm({
             ).map(([value, label]) => (
               <label
                 key={value}
-                className="flex cursor-pointer items-center gap-3 border border-ubari-line px-4 py-3 has-[:checked]:border-ubari-gold has-[:checked]:bg-ubari-cream"
+                className="flex cursor-pointer items-center gap-3 rounded-full border border-line px-5 py-3 transition-colors hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-cream"
               >
                 <input
                   type="radio"
@@ -330,9 +330,9 @@ export function LeadForm({
                           );
                         }}
                         className={cn(
-                          "rounded-sm border px-3 py-1.5 text-xs transition-colors",
+                          "rounded-full border px-4 py-2 text-xs transition-colors",
                           active
-                            ? "border-ubari-gold bg-ubari-cream text-ubari-bronze"
+                            ? "border-ink bg-cream text-ink"
                             : "border-ubari-line text-ubari-mute hover:border-ubari-gold"
                         )}
                       >
@@ -349,17 +349,17 @@ export function LeadForm({
 
       {step === 3 && (
         <fieldset className="space-y-4">
-          <legend className="mb-2 font-serif text-xl text-ubari-ink">
+          <legend className="mb-2 font-serif text-2xl text-ubari-ink">
             Seus dados
           </legend>
           <div>
-            <label htmlFor="name" className="mb-1 block text-sm">
+            <label htmlFor="name" className="field-label">
               Nome completo
             </label>
             <input
               id="name"
               {...register("name")}
-              className="w-full border border-ubari-line bg-white px-3 py-2.5 text-sm"
+              className="field"
               autoComplete="name"
             />
             {errors.name && (
@@ -367,13 +367,13 @@ export function LeadForm({
             )}
           </div>
           <div>
-            <label htmlFor="whatsapp" className="mb-1 block text-sm">
+            <label htmlFor="whatsapp" className="field-label">
               WhatsApp (com DDD; se exterior, inclua o código do país)
             </label>
             <input
               id="whatsapp"
               {...register("whatsapp")}
-              className="w-full border border-ubari-line bg-white px-3 py-2.5 text-sm"
+              className="field"
               placeholder="+55 19 99999-9999"
               inputMode="tel"
               autoComplete="tel"
@@ -385,14 +385,14 @@ export function LeadForm({
             )}
           </div>
           <div>
-            <label htmlFor="email" className="mb-1 block text-sm">
+            <label htmlFor="email" className="field-label">
               E-mail
             </label>
             <input
               id="email"
               type="email"
               {...register("email")}
-              className="w-full border border-ubari-line bg-white px-3 py-2.5 text-sm"
+              className="field"
               autoComplete="email"
             />
             {errors.email && (
@@ -400,13 +400,13 @@ export function LeadForm({
             )}
           </div>
           <div>
-            <label htmlFor="bestTime" className="mb-1 block text-sm">
+            <label htmlFor="bestTime" className="field-label">
               Melhor horário para contato
             </label>
             <select
               id="bestTime"
               {...register("bestTime")}
-              className="w-full border border-ubari-line bg-white px-3 py-2.5 text-sm"
+              className="field"
             >
               <option value="manha">Manhã</option>
               <option value="tarde">Tarde</option>
